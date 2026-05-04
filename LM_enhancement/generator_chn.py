@@ -134,7 +134,7 @@ if __name__ == "__main__":
     print('run_file_name: gemma_chn.py')
 
     model_name = args.model_name
-    model_id = '/data3/xupin/1_FakeNewsOnLLM/0_LMs/{}'.format(model_name)
+    model_id = 'LMs/{}'.format(model_name)
     print('model_id: ', model_id)
     model, processor = model_load(model_id)
     
@@ -142,7 +142,7 @@ if __name__ == "__main__":
     print('dataset_name: ', dataset_name)
     for dataset_split in ['val', 'test', 'train']:
         new_dict = {}
-        with open('/data3/xupin/2_Last/DataModule/datasets/{}/data_json/{}.json'.format(dataset_name, dataset_split), 'r', encoding='utf-8') as file:
+        with open('/DataModule/datasets/{}/data_json/{}.json'.format(dataset_name, dataset_split), 'r', encoding='utf-8') as file:
             data = json.load(file)
 
         for key, value in tqdm(data.items(), desc="Processing...", ncols=100):
@@ -157,14 +157,14 @@ if __name__ == "__main__":
             new_dict[key] = new_value
 
         #@ 没有文件
-        if not os.path.exists('/data3/xupin/2_Last/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split)):
-            with open('/data3/xupin/2_Last/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split), 'w', encoding='utf-8') as file:
+        if not os.path.exists('/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split)):
+            with open('/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split), 'w', encoding='utf-8') as file:
                 json.dump(new_dict, file, ensure_ascii=False, indent=4)
         #@ 追加数据
         else:
-            with open('/data3/xupin/2_Last/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split), 'r', encoding='utf-8') as file:
+            with open('/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split), 'r', encoding='utf-8') as file:
                 former_data = json.load(file)
-            with open('/data3/xupin/2_Last/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split), 'w', encoding='utf-8') as file:             
+            with open('/LM_enhancement/dataset_result/{}_{}_{}.json'.format(dataset_name, file_dict[args.check_type], dataset_split), 'w', encoding='utf-8') as file:             
                 new_dict = deep_merge(former_data, new_dict)
                 json.dump(new_dict, file, ensure_ascii=False, indent=4)
 
